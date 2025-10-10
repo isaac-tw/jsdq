@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-const { createSpinner } = require('nanospinner');
-const { highlight } = require('cli-highlight');
-const boxen = require('boxen');
-const chalk = require('chalk');
-const chalkAnimation = require('chalk-animation');
-const inquirer = require('inquirer');
+import { createSpinner } from 'nanospinner';
+import { highlight } from 'cli-highlight';
+import { readFile } from 'fs/promises';
+import boxen from 'boxen';
+import chalk from 'chalk';
+import chalkAnimation from 'chalk-animation';
+import inquirer from 'inquirer';
 
-const { getDailyShuffledNumber, parseCodeAndText } = require('./utils/utils');
-const questions = require('./assets/javascript-questions.json');
+import { getDailyShuffledNumber, parseCodeAndText } from './utils/utils.js';
+
+const QUESTIONS_PATH = './assets/javascript-questions.json';
 
 const sleep = (ms = 1000) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -69,8 +71,17 @@ async function displayQuestion({ prompt, codeSnippet, options, answer }) {
 }
 
 async function runQuiz() {
-    const dailyNumber = getDailyShuffledNumber(questions.length);
-    const questionOfTheDay = questions[dailyNumber - 1];
+    let questions, dailyNumber, questionOfTheDay;
+    try {
+        questions = JSON.parse(
+            await readFile(new URL(QUESTIONS_PATH, import.meta.url), 'utf-8')
+        );
+        dailyNumber = getDailyShuffledNumber(questions.length);
+        questionOfTheDay = questions[dailyNumber - 1];
+    } catch (error) {
+        console.error(chalk.red.bold('\nFailed to load questions:'), error.message);
+        process.exit(1);
+    }
 
     console.clear();
     await displayIntro();

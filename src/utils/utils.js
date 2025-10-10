@@ -62,7 +62,4 @@ function parseCodeAndText(inputText) {
     return parsedContent;
 }
 
-module.exports = {
-    getDailyShuffledNumber,
-    parseCodeAndText,
-};
+export { getDailyShuffledNumber, parseCodeAndText };
