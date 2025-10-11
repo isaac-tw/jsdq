@@ -29,7 +29,7 @@
   "dependencies": {
     "boxen": "^5.1.2",
     "chalk": "^4.1.2",
-    "chalk-animation": "^1.6.0",
+    "chalk-animation": "^2.0.3",
     "cli-highlight": "^2.1.11",
     "inquirer": "^8.2.6",
     "nanospinner": "^1.1.0"
