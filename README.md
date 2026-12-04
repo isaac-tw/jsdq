@@ -2,7 +2,7 @@
 
 A CLI tool delivering a daily JavaScript question to boost your skills.
 
-![Screenshot](https://imgur.com/COWjIis.png)
+![Screenshot](https://i.imgur.com/1xOhpuU.png)
 
 ## Features
 - **Daily Challenge**: A new JavaScript question every day.
